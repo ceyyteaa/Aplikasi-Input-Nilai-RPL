@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daftar Nilai Mahasiswa</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --color-bg: #0d1117;
+      --color-card: #161b22;
+      --color-border: rgba(128, 255, 234, 0.2);
+      --color-text-glow: #80ffe9;
+      --color-accent: #00f5d4;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .navbar {
+      background-color: rgba(10, 15, 20, 0.95);
+      box-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
+    }
+
+    .btn-nav-custom {
+      background: var(--color-accent);
+      color: #000;
+      font-weight: 600;
+      border: none;
+      transition: all 0.3s;
+    }
+
+    .btn-nav-custom:hover {
+      background: #02c2a8;
+      box-shadow: 0 0 10px var(--color-accent);
+    }
+
+    .shadow-soft-custom {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 245, 212, 0.05);
+    }
+
+    .form-control {
+      background: #1a1f25;
+      color: var(--color-text-glow);
+      border: 1px solid rgba(128, 255, 234, 0.25);
+      box-shadow: inset 0 0 8px rgba(0, 245, 212, 0.15);
+      transition: all 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 10px rgba(0, 245, 212, 0.4);
+    }
+
+    /* Agar input readonly (atau disabled) tetap terlihat sama */
+    .form-control[readonly] {
+      background: #1a1f25 !important;
+      color: var(--color-text-glow) !important;
+      opacity: 1;
+      border: 1px solid rgba(128, 255, 234, 0.25);
+      text-shadow: 0 0 6px rgba(128, 255, 234, 0.3);
+      box-shadow: inset 0 0 8px rgba(0, 245, 212, 0.25);
+    }
+
+    footer {
+      color: rgba(255,255,255,0.6);
+    }
+  </style>
+</head>
+
+<body class="page-fade-in">
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Daftar Nilai Mahasiswa</a>
+      <div class="d-flex ms-auto">
+        <a href="index.html" class="btn btn-sm btn-nav-custom">+ Input Nilai Baru</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row justify-content-center mt-5">
+      <section class="col-lg-10">
+        <div class="card shadow-soft-custom">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h4 class="card-title mb-0">Daftar Nilai</h4>
+            <button id="btnRefresh" class="btn btn-secondary btn-sm">Muat Ulang Data</button>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-striped table-bordered align-middle" id="tableNilai">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>NIM</th>
+                    <th>Nama</th>
+                    <th>Mata Kuliah</th>
+                    <th>Nilai</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyNilai"></tbody>
+              </table>
+            </div>
+            <div id="loadingText" class="small text-muted mt-3"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="mt-5 text-center small">
+      © 2025 Aplikasi Input Nilai Mahasiswa - Cerry Noviyanti (701230042)
+    </footer>
+  </main>
+
+  <!-- Modal Edit -->
+  <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content shadow-soft-custom">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editModalLabel">Edit Nilai Mahasiswa</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editForm">
+            <input type="hidden" id="editDocId">
+            <div class="mb-3">
+              <label for="editNim" class="form-label">NIM</label>
+              <input type="text" class="form-control" id="editNim" required>
+            </div>
+            <div class="mb-3">
+              <label for="editNama" class="form-label">Nama</label>
+              <input type="text" class="form-control" id="editNama" required>
+            </div>
+            <div class="mb-3">
+              <label for="editMataKuliah" class="form-label">Mata Kuliah</label>
+              <input type="text" class="form-control" id="editMataKuliah" required>
+            </div>
+            <div class="mb-3">
+              <label for="editNilai" class="form-label">Nilai</label>
+              <input type="number" class="form-control" id="editNilai" min="0" max="100" required>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" class="btn btn-primary" id="btnUpdateData">Simpan Perubahan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="./logic.js"></script>
+</body>
+</html>

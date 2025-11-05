@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Input Nilai Mahasiswa</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-fade-in">
+  <nav class="navbar navbar-expand-lg bg-primary navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Input Nilai Mahasiswa</a>
+      
+      <div class="d-flex ms-auto">
+        <a href="data.html" class="btn btn-sm btn-nav-custom">
+            Lihat Daftar Nilai 
+        </a>
+      </div>
+      
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div id="alert-placeholder"></div>
+
+    <div class="row justify-content-center mt-5">
+      <section class="col-lg-7">
+        <div class="card shadow-soft-custom">
+          <div class="card-header bg-white">
+             <h4 class="card-title mb-0">Form Input Nilai Baru</h4>
+          </div>
+          <div class="card-body">
+            <form id="nilaiForm" novalidate>
+              <div class="mb-3">
+                <label for="nim" class="form-label">NIM</label>
+                <input type="text" class="form-control" id="nim" placeholder="Masukkan NIM" required />
+              </div>
+              <div class="mb-3">
+                <label for="nama" class="form-label">Nama</label>
+                <input type="text" class="form-control" id="nama" placeholder="Masukkan nama lengkap" required />
+              </div>
+              <div class="mb-3">
+                <label for="mataKuliah" class="form-label">Mata Kuliah</label>
+                <select class="form-control" id="mataKuliah" required>
+                  <option value="" disabled selected>Pilih Mata Kuliah</option>
+                  <option value="Pemrograman Mobile">Pemrograman Mobile</option>
+                  <option value="Rekayasa Perangkat Lunak">Rekayasa Perangkat Lunak</option>
+                  <option value="Testing dan Implementasi Sistem">Testing dan Implementasi Sistem</option>
+                  <option value="Multimedia">Multimedia</option>
+                  <option value="Manajemen Risiko">Manajemen Risiko</option>
+                  <option value="Technopreneurship">Technopreneurship</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="nilai" class="form-label">Nilai</label>
+                <input type="number" class="form-control" id="nilai" placeholder="0 - 100" min="0" max="100" required />
+              </div>
+
+              <div class="d-flex gap-2 justify-content-end mt-4">
+                <button type="reset" id="btnReset" class="btn btn-warning">Reset</button>
+                <button type="button" id="btnSimpan" class="btn btn-primary">Simpan Nilai</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="mt-5 text-center small">
+      © 2025 Aplikasi Input Nilai Mahasiswa - Cerry Noviyanti (701230042)
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="./logic.js"></script>
+</body>
+</html>
